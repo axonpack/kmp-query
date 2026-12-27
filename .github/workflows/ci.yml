@@ -12,6 +12,7 @@ jobs:
   # Ubuntu only, since macOS runners can queue for a long time. The ABI check infers the Apple klib dumps on Linux.
   # The iOS code is still compiled at release time by the publish job in release.yml.
   test:
+    if: github.repository == 'axonpack/kmp-query'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
