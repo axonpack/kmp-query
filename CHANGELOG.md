@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.0.0](https://github.com/axonpack/kmp-query/compare/kmp-query-2.1.1...kmp-query-3.0.0) (2026-12-27)
+
+
+### ⚠ BREAKING CHANGES
+
+* kmp-query is no longer published for iosX64 and linuxX64.
+
+### Features
+
+* drop the iosX64 and linuxX64 targets ([fbdfc55](https://github.com/axonpack/kmp-query/commit/fbdfc55eeebfc7ee0c2c5183e6647525d8896f12))
+
 ## [2.1.1](https://github.com/axonpack/kmp-query/compare/kmp-query-2.1.0...kmp-query-2.1.1) (2026-12-11)
 
 
