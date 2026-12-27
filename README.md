@@ -44,7 +44,7 @@ commonMain.dependencies {
 
 | Artifact | Targets |
 |---|---|
-| `kmp-query` | Android (minSdk 24), JVM, iosArm64, iosSimulatorArm64, iosX64, js (browser), wasmJs, linuxX64 |
+| `kmp-query` | Android (minSdk 24), JVM, iosArm64, iosSimulatorArm64, js (browser), wasmJs |
 | `kmp-query-compose` | Android, JVM, iosArm64, iosSimulatorArm64, js (browser), wasmJs |
 
 `kmp-query-compose` depends on `kmp-query` through `api`, so the Compose artifact alone is enough for Compose apps. Built with Kotlin 2.5.0, AGP 9.5.3, Compose Multiplatform 1.13.0, kotlinx.coroutines 1.11.0, kotlinx.serialization 1.13.0, and Gradle 9.6.1, so use Kotlin 2.5 or newer in the app that depends on it.
@@ -507,7 +507,7 @@ fun refetchesWhenStale() = runTest {
 }
 ```
 
-Run the library tests with `./gradlew :library:jvmTest` and `:library:linuxX64Test`; Compose UI tests run on the desktop JVM with `./gradlew :compose:jvmTest`.
+Run the library tests with `./gradlew :library:jvmTest`; Compose UI tests run on the desktop JVM with `./gradlew :compose:jvmTest`.
 
 ## Sample app
 
@@ -542,9 +542,9 @@ For iOS, open `sample/iosApp/iosApp.xcodeproj` in Xcode and run.
 ./gradlew :library:updateLegacyAbi :compose:updateLegacyAbi # regenerate the dump after an intended API change
 ```
 
-Both modules use `explicitApi()` and Kotlin's ABI validation; `./gradlew check` runs the ABI check. Before opening a pull request, run `./check.sh`. It runs what CI runs, plus the iOS simulator tests on a Mac, the Linux tests on Linux, and the wasm and js compiles. With `CHROME_BIN` set to a Chrome or Chromium binary, it also runs the js and wasm browser tests. Extra Gradle flags pass through (`./check.sh --rerun-tasks`).
+Both modules use `explicitApi()` and Kotlin's ABI validation; `./gradlew check` runs the ABI check. Before opening a pull request, run `./check.sh`. It runs what CI runs, plus the iOS simulator tests on a Mac, and the wasm and js compiles. With `CHROME_BIN` set to a Chrome or Chromium binary, it also runs the js and wasm browser tests. Extra Gradle flags pass through (`./check.sh --rerun-tasks`).
 
-CI runs on pull requests only, on Ubuntu: `spotlessCheck`, the JVM and Linux tests and the ABI checks. The iOS code is also compiled when a release is published.
+CI runs on pull requests only, on Ubuntu: `spotlessCheck`, the JVM tests and the ABI checks. The iOS code is also compiled when a release is published.
 
 Releases are automated with release-please:
 
