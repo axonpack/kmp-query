@@ -13,6 +13,7 @@ permissions:
 
 jobs:
   release-please:
+    if: github.repository == 'axonpack/kmp-query'
     runs-on: ubuntu-latest
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
@@ -22,7 +23,7 @@ jobs:
 
   publish:
     needs: release-please
-    if: needs.release-please.outputs.release_created == 'true'
+    if: github.repository == 'axonpack/kmp-query' && (needs.release-please.outputs.release_created == 'true')
     runs-on: macos-latest # the iOS artifacts can only be built on a Mac
     steps:
       - uses: actions/checkout@v4
